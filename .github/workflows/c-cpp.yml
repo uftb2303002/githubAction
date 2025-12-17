@@ -1,0 +1,27 @@
+
+name: sort array Build and Run
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GCC
+        run: sudo apt update && sudo apt install -y gcc
+
+      - name: Compile C program
+        run: gcc Binary_search.c -o Binary_search
+
+      - name: Run C program
+        run: ./Binary_search
